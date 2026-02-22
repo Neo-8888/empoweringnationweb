@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpg" href="_images/IMG-20250909-WA0009.jpg">
+    <title>Course Application Form - Empowering the Nations</title>
+    <style>
+        /* ==================================== */
+        /* === 1. Base and Utility Styles === */
+        /* ==================================== */
+        :root {
+            --color-primary: #006400; /* Dark Green */
+            --color-secondary: #DAA520; /* Goldenrod */
+            --color-light: #ffffff;
+            --color-dark: #333;
+            --color-accent: #28a745; /* Submit Button Green */
+            --color-error: red;
+            --color-form-bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            position: relative; /* For decorative shapes */
+        }
+
+        /* ==================================== */
+        /* === 2. Layout and Container === */
+        /* ==================================== */
+        .page-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            z-index: 10; /* Ensure content is above shapes */
+        }
+
+        .container {
+            background-color: var(--color-light);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 550px;
+            margin-top: 40px; /* Space below navigation */
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--color-dark);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 10px;
+        }
+
+        /* ==================================== */
+        /* === 3. Navigation Styling === */
+        /* ==================================== */
+        .navigation {
+            background: var(--color-primary);
+            padding: 30px 20px 20px;
+            border-radius: 0 0 15px 15px; /* Smoother bottom edge */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            list-style: none;
+            width: 100%;
+            max-width: 90%; /* Adjust to fit better on larger screens */
+            margin: 0;
+        }
+
+        .navigation::before {
+            content: "Empowering the Nations";
+            display: block;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--color-light);
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .navigation li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .navigation li a {
+            text-decoration: none;
+            background-color: var(--color-light);
+            color: var(--color-primary);
+            padding: 10px 18px;
+            border-radius: 20px; /* Pill shape */
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .navigation li a:hover {
+            background-color: #e6ffe6;
+            color: #004d00;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        /* ==================================== */
+        /* === 4. Form Element Styling === */
+        /* ==================================== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--color-dark);
+            font-size: 1.05em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--color-primary);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 100, 0, 0.3);
+        }
+
+        /* Course Selection and Tags */
+        .course-selection-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 6px;
+            background-color: var(--color-form-bg);
+            min-height: 50px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .selected-course-tag {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 6px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .selected-course-tag span { /* The 'x' button */
+            margin-left: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+        
+        .selected-course-tag span:hover {
+            color: #ffdddd;
+        }
+
+        .error-message {
+            color: var(--color-error);
+            font-size: 0.9em;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        button[type="submit"] {
+            background-color: var(--color-accent);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1e7e34;
+            transform: translateY(-1px);
+        }
+        
+        /* ==================================== */
+        /* === 5. Decorative Shapes === */
+        /* ==================================== */
+        .decorative-shape-left {
+            position: fixed; /* Use fixed to keep them in the corners */
+            bottom: -150px;
+            left: -150px;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--color-secondary), #DAA520AA); /* Added transparency */
+            transform: rotate(-30deg);
+            border-radius: 60px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .decorative-shape-right {
+            position: fixed;
+            top: -150px;
+            right: -150px;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--color-primary), #29a40aAA); /* Added transparency */
+            transform: rotate(30deg);
+            border-radius: 60px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        /* ==================================== */
+        /* === 6. Footer Styling === */
+        /* ==================================== */
+        .site-footer {
+            background: linear-gradient(to right, var(--color-primary), #90ee90);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            width: 100%;
+            border-top: 4px solid var(--color-secondary);
+            font-size: 14px;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+            margin-top: auto; /* Pushes footer to the bottom */
+        }
+
+        .site-footer a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .site-footer a:hover {
+            color: #fffff0;
+            text-decoration: underline;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <ul class="navigation">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="container">
+            <h2>Course Application</h2>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="fullnames">Full Names:</label>
+                    <input type="text" id="fullnames" name="fullnames" required placeholder="Enter your full legal name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="(e.g., +1 555 123 4567)">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required placeholder="user@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Home Address:</label>
+                    <textarea id="address" name="address" rows="3" required placeholder="Street Address, City, State/Province, Zip/Postal Code"></textarea>
+                </div>
+
+                <hr style="border-top: 1px solid #eee;">
+
+                <div class="form-group">
+                    <label for="courseSelect">Select Courses (Up to 7):</label>
+                    <select id="courseSelect">
+                        <option value="" disabled selected>Choose a course...</option>
+                        <option value="Child Minding">Child Minding</option>
+                        <option value="Gardening">Gardening</option>
+                        <option value="Landscaping">Landscaping</option>
+                        <option value="Life Skills">Life Skills</option>
+                        <option value="First Aid">First Aid</option>
+                        <option value="Cooking">Cooking</option>
+                        <option value="Sewing">Sewing</option>
+                        <option value="Home Maintenance">Home Maintenance</option>
+                        <option value="Basic Literacy">Basic Literacy</option>
+                    </select>
+                    <div id="courseError" class="error-message" style="display: none;">You can select a maximum of 7 courses.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Selected Courses:</label>
+                    <div id="selectedCoursesDisplay" class="course-selection-box">
+                        </div>
+                </div>
+                
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    </div> <div class="decorative-shape-left"></div>
+    <div class="decorative-shape-right"></div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Empowering the Nations. All rights reserved.</p>
+            <p>Ready to start your journey? <a href="contact.html">Contact Us</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // --- JavaScript Functionality ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const courseSelect = document.getElementById('courseSelect');
+            const selectedCoursesDisplay = document.getElementById('selectedCoursesDisplay');
+            const courseError = document.getElementById('courseError');
+            const applicationForm = document.getElementById('applicationForm');
+            const fullnamesInput = document.getElementById('fullnames'); // Get the full names input
+            
+            // Array to store selected course names and max limit
+            let selectedCourses = [];
+            const MAX_COURSES = 7;
+
+            /**
+             * Renders the list of selected courses as interactive tags.
+             */
+            const renderSelectedCourses = () => {
+                selectedCoursesDisplay.innerHTML = ''; // Clear the display area
+                
+                selectedCourses.forEach(course => {
+                    const tag = document.createElement('span');
+                    tag.classList.add('selected-course-tag');
+                    tag.textContent = course;
+
+                    // Create the remove button (x)
+                    const removeBtn = document.createElement('span');
+                    removeBtn.innerHTML = ' &times;'; // 'times' symbol
+                    
+                    // Attach event listener to the remove button
+                    removeBtn.addEventListener('click', () => {
+                        removeCourse(course);
+                    });
+
+                    tag.appendChild(removeBtn);
+                    selectedCoursesDisplay.appendChild(tag);
+                });
+            };
+
+            /**
+             * Adds a course to the selectedCourses array, if under the max limit.
+             * @param {string} course - The name of the course to add.
+             */
+            const addCourse = (course) => {
+                if (selectedCourses.length < MAX_COURSES) {
+                    selectedCourses.push(course);
+                    courseError.style.display = 'none';
+                } else {
+                    courseError.style.display = 'block';
+                }
+                renderSelectedCourses();
+            };
+
+            /**
+             * Removes a course from the selectedCourses array.
+             * @param {string} course - The name of the course to remove.
+             */
+            const removeCourse = (course) => {
+                selectedCourses = selectedCourses.filter(c => c !== course);
+                // Re-hide the error if we are now under the limit
+                if (selectedCourses.length < MAX_COURSES) {
+                    courseError.style.display = 'none';
+                }
+                renderSelectedCourses();
+            };
+
+            // Event listener for the course selection dropdown
+            courseSelect.addEventListener('change', (event) => {
+                const selectedValue = event.target.value;
+                
+                // Only add if a valid course is selected and it's not a duplicate
+                if (selectedValue && !selectedCourses.includes(selectedValue)) {
+                    addCourse(selectedValue);
+                }
+
+                // Reset the dropdown back to the 'Choose a course...' prompt
+                event.target.value = '';
+            });
+
+            // Handle form submission
+            applicationForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Stop the default form submission
+
+                const formData = {
+                    fullnames: fullnamesInput.value.trim(), // Get the full name and clean it up
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    courses: selectedCourses 
+                };
+
+                // Final validation check: ensure at least one course is selected
+                if (formData.courses.length === 0) {
+                    alert('Please select at least one course before submitting.');
+                    return; 
+                }
+
+                // Get the first name (simple approach: everything before the first space)
+                const parts = formData.fullnames.split(' ');
+                const firstName = parts.length > 0 ? parts[0] : 'Applicant';
+                
+                // --- CUSTOM SUCCESS MESSAGE ---
+                alert(`Hi ${firstName}, your application has been submitted. We will get back to you shortly!`);
+
+                // Log the collected data to the console (for developer reference)
+                console.log('--- Application Submitted! ---');
+                console.log(JSON.stringify(formData, null, 2));
+
+                // Optional: Clear the form after a real submission
+                // applicationForm.reset();
+                // selectedCourses = [];
+                // renderSelectedCourses();
+            });
+        });
+    </script>
+</body>
+</html>

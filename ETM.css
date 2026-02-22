@@ -1,0 +1,22 @@
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background-color: #00822b; /* emerald green */
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        ul li a:hover {
+            color: #ed6d11; /* soft orange */
+        }
